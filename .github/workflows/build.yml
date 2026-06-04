@@ -1,0 +1,30 @@
+name: Build wheels
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    name: Build
+    strategy:
+      matrix:
+        os: [ ubuntu-24.04, ubuntu-24.04-arm ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Docker build
+        uses: docker/build-push-action@v7
+        env:
+          DOCKER_BUILD_SUMMARY: false
+        with:
+          build-args: |
+            PYTHON_VERSION=3.14
+            LIB_VERSION=4.7.2
+          outputs: type=local,dest=dist
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist
+          archive: false
