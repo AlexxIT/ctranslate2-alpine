@@ -18,6 +18,7 @@ It must be noted that practically none of the ASR projects work on Alpine Linux 
 - We don't use QEMU/Buildx because the build process is very slow with them (40 min vs 4 min for ARM).
 - We use the `matrix` parameter to build wheels for amd64 and arm64.
 - We are disabling **Intel MKL**, which is used by the default library and is not supported in musl.
+- We are disabling **OpenMP** because the standard **OpenBLAS** was compiled without the `USE_OPENMP=1` option.
 - We will enable **OpenBLAS** for float32 computation and **Ruy** for int8 computation ([read more](https://github.com/OpenNMT/CTranslate2/issues/1294#issuecomment-1592598524)).
 - We are adding the CMAKE options recommended by [@caseyng](https://github.com/caseyng/faster-whisper-alpine).
 - We use [repairwheel](https://github.com/jvolkman/repairwheel) to build a complete wheel without external dependencies.

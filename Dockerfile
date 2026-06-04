@@ -10,7 +10,7 @@ RUN git clone -b v${LIB_VERSION} --depth 1 --recursive https://github.com/OpenNM
 RUN cmake -B /src/build -S /src \
     -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_CLI=OFF \
-    -DOPENMP_RUNTIME=COMP \
+    -DOPENMP_RUNTIME=NONE \
     -DWITH_MKL=OFF \
     -DWITH_OPENBLAS=ON \
     -DWITH_RUY=ON \
